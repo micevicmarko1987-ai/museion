@@ -7,27 +7,27 @@ import { useState } from "react";
 const photos = [
   {
     src: "/images/postanske-marke-malte/istorijska-zbirka.webp",
-    title: "Istorijski pregled malteške filatelije",
+    title: "Istorija poštanskih maraka Malte",
     description:
-      "Izbor poštanskih maraka koji svedoči o razvoju poštanskog saobraćaja i filatelije na Malti.",
+      "Pregled malteške filatelije od najranijih perioda britanske kolonijalne uprave do savremenih izdanja.",
   },
   {
     src: "/images/postanske-marke-malte/marke-ptice.webp",
-    title: "Priroda na poštanskim markama",
+    title: "Motivi na poštanskim markama",
     description:
-      "Motivi ptica i prirodnog bogatstva na izdanjima malteške pošte.",
+      "Različiti motivi predstavljeni kroz izdanja malteške pošte.",
   },
   {
     src: "/images/postanske-marke-malte/malteski-red.webp",
-    title: "Suvereni malteški viteški red",
+    title: "Suvereni malteški vojni red",
     description:
-      "Posebno mesto u postavci zauzimaju izdanja Suverenog malteškog viteškog reda.",
+      "Poseban osvrt na poštanske marke koje izdaje Suvereni malteški vojni red.",
   },
   {
     src: "/images/postanske-marke-malte/podvodni-svet.webp",
-    title: "Podvodni svet – nasleđe Peđe Miletića",
+    title: "Podvodni svet – Peđa Miletić",
     description:
-      "Poštanske marke nastale prema kadrovima podvodnog filma Peđe Miletića. Dve marke prvi put su predstavljene 9. maja 2024. godine.",
+      "Originalne poštanske marke nastale frejmovima podvodnog filma Peđe Miletića. Dve marke prvi put su objavljene 9. maja 2024. godine.",
   },
 ];
 
@@ -81,12 +81,16 @@ export default function ExhibitionPage() {
             <div className="mt-12 flex flex-wrap gap-x-12 gap-y-6 border-t border-[#c5a46d]/25 pt-8 text-sm">
               <div>
                 <p className="text-[#9b9b98]">Otvaranje izložbe</p>
-                <p className="mt-2 text-base">4. decembar 2026. u 19 časova</p>
+                <p className="mt-2 text-base">
+                  4. decembar 2026. u 19 časova
+                </p>
               </div>
 
               <div>
                 <p className="text-[#9b9b98]">Mesto</p>
-                <p className="mt-2 text-base">Mali salon, Zrenjanin</p>
+                <p className="mt-2 text-base">
+                  Mali salon, Narodni muzej Zrenjanin
+                </p>
               </div>
 
               <div>
@@ -107,26 +111,28 @@ export default function ExhibitionPage() {
           </p>
 
           <h2 className="mt-5 font-serif text-3xl leading-tight md:text-4xl">
-            Ostrvo ispričano kroz poštanske marke
+            Istorija Malte kroz poštanske marke
           </h2>
         </div>
 
         <div className="space-y-6 text-base leading-8 text-[#c5c4c0] md:text-lg">
           <p>
-            Izložba predstavlja istoriju poštanskog saobraćaja i poštanskih
-            maraka Malte, od ranog perioda britanske kolonijalne uprave do
-            savremenih izdanja.
+            Kroz bogatu filatelističku kolekciju, publici će biti prikazana
+            istorija poštanskog saobraćaja na Malti, prateći najranije periode
+            britanske kolonijalne uprave, pa sve do savremenih izdanja, sa
+            posebnim osvrtom na poštanske marke koje izdaje Suvereni malteški
+            vojni red.
           </p>
 
           <p>
-            Posebna pažnja posvećena je markama Suverenog malteškog viteškog
-            reda, kao i različitim motivima koji kroz filateliju otkrivaju
-            istoriju, kulturu i prirodno bogatstvo Malte.
+            Izložbu prati katalog na kom su zajedno radili kustoskinja
+            Biljana Dimkić Krčmar i kolekcionar Dušan Juvanin.
           </p>
 
           <p>
-            Postavka je zasnovana na kolekciji Dušana Juvanina, kolekcionara
-            iz Zrenjanina koji se filatelijom bavi od detinjstva.
+            Autorka izložbe je kustoskinja zrenjaninskog muzeja Biljana
+            Dimkić Krčmar, a organizatori su Narodni muzej Zrenjanin i
+            Lux Banatica.
           </p>
         </div>
       </section>
@@ -143,8 +149,8 @@ export default function ExhibitionPage() {
             </h2>
 
             <p className="mt-5 leading-7 text-[#b8b9b8]">
-              Svaka marka predstavlja mali dokument vremena, prostora i ljudi
-              koji su ostavili trag u istoriji Malte.
+              Svaka marka predstavlja deo bogate filatelističke kolekcije
+              koja prikazuje istoriju poštanskog saobraćaja na Malti.
             </p>
           </div>
 
@@ -176,7 +182,9 @@ export default function ExhibitionPage() {
                 </button>
 
                 <div className="p-6 md:p-8">
-                  <h3 className="font-serif text-2xl">{photo.title}</h3>
+                  <h3 className="font-serif text-2xl">
+                    {photo.title}
+                  </h3>
 
                   <p className="mt-3 max-w-xl text-sm leading-7 text-[#aeb0b0]">
                     {photo.description}
@@ -191,7 +199,7 @@ export default function ExhibitionPage() {
       <section className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:grid-cols-[1fr_2fr] md:px-12 md:py-28">
         <div>
           <p className="text-xs uppercase tracking-[0.3em] text-[#c5a46d]">
-            Poseban omaž
+            Posvećeno Peđi Miletiću
           </p>
 
           <h2 className="mt-5 font-serif text-3xl leading-tight md:text-4xl">
@@ -201,20 +209,57 @@ export default function ExhibitionPage() {
 
         <div className="space-y-6 text-base leading-8 text-[#c5c4c0] md:text-lg">
           <p>
-            Izložba je posvećena Peđi Miletiću (1977–2025), Zrenjanincu koji je
-            živeo i radio na Malti, producentu i direktoru fotografije.
+            Izložba „Poštanske marke Malte – iz zbirke Dušana Juvanina“
+            posvećena je producentu i snimatelju Peđi Miletiću, prerano
+            preminulom Zrenjanincu koji je živeo i radio na Malti.
           </p>
 
           <p>
-            Poseban deo postavke čine originalne poštanske marke nastale prema
-            kadrovima njegovog podvodnog filma. Dve marke prvi put su
-            predstavljene 9. maja 2024. godine.
+            Peđa Miletić (1977–2025) bio je producent, snimatelj i vlasnik
+            produkcijske kuće Monolith na Malti. Među filmskim i televizijskim
+            naslovima na kojima je radio nalaze se Rose Island (2020),
+            Cagefighter (2021), Starfish (2023) i Blood on the Crown (2021),
+            istorijski film o događajima Sette Giugno, nagrađen na Malta
+            Film Awards.
           </p>
 
           <p>
-            Autorka izložbe je muzejska savetnica Biljana Dimkić Krčmar.
-            Organizatori su Narodni muzej Zrenjanin i Lux Banatica.
+            Takođe je radio podvodna snimanja i dokumentarne filmove,
+            uključujući projekte sa Alanom Deidunom i MIA Fondation.
+            Upravo je podvodni film čiji su frejmovi iskorišćeni za
+            poštanske marke.
           </p>
+
+          <p>
+            Dve marke prvi put su objavljene 9. maja 2024. godine.
+          </p>
+        </div>
+      </section>
+
+      <section className="border-t border-[#c5a46d]/15 bg-[#101d2b]">
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:grid-cols-[1fr_2fr] md:px-12 md:py-28">
+          <div>
+            <p className="text-xs uppercase tracking-[0.3em] text-[#c5a46d]">
+              O kolekcionaru
+            </p>
+
+            <h2 className="mt-5 font-serif text-3xl leading-tight md:text-4xl">
+              Dušan Juvanin
+            </h2>
+          </div>
+
+          <div className="space-y-6 text-base leading-8 text-[#c5c4c0] md:text-lg">
+            <p>
+              Kolekcionar Dušan Juvanin je Zrenjaninac koji od detinjstva
+              sakuplja razglednice Zrenjanina iz različitih perioda, zatim
+              značke vezane kako za istoriju grada, tako i za značajna
+              privredna preduzeća u istom.
+            </p>
+
+            <p>
+              Uporedo sakuplja i lokalnu periodiku i bavi se filatelijom.
+            </p>
+          </div>
         </div>
       </section>
 
