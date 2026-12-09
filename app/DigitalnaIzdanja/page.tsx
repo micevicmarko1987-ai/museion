@@ -51,7 +51,9 @@ export default function DigitalnaIzdanjaPage() {
             </p>
 
             <h2 className="mt-4 font-serif text-3xl md:text-4xl">
-              {isEnglish ? "Publications and catalogues" : "Katalozi i publikacije"}
+              {isEnglish
+                ? "Publications and catalogues"
+                : "Katalozi i publikacije"}
             </h2>
 
             <p className="mt-4 max-w-2xl leading-7 text-[#64717a]">
@@ -86,19 +88,30 @@ export default function DigitalnaIzdanjaPage() {
                 }
               >
                 <div className="mx-auto aspect-[3/4] w-full max-w-[260px] overflow-hidden bg-white shadow-2xl transition duration-500 group-hover:scale-[1.02]">
-                  <iframe
-                    src={`${izdanje.pdf}#page=3&toolbar=0&navpanes=0&scrollbar=0`}
-                    title={izdanje.naslov}
-                    className="pointer-events-none h-full w-full"
-                    loading="lazy"
-                  />
+                  {izdanje.id === "na-raskrscu" ? (
+                    <img
+                      src="/izdanja/na-raskrscu-naslovna.jpg"
+                      alt={izdanje.naslov}
+                      className="h-full w-full object-contain"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <iframe
+                      src={`${izdanje.pdf}#page=3&toolbar=0&navpanes=0&scrollbar=0`}
+                      title={izdanje.naslov}
+                      className="pointer-events-none h-full w-full"
+                      loading="lazy"
+                    />
+                  )}
                 </div>
               </a>
 
               {/* INFORMATION */}
               <div className="flex flex-col p-6 md:p-7">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#b18a4d]">
-                  {isEnglish ? "Digital catalogue · PDF" : "Digitalni katalog · PDF"}
+                  {isEnglish
+                    ? "Digital catalogue · PDF"
+                    : "Digitalni katalog · PDF"}
                 </p>
 
                 <h3 className="mt-4 min-h-[3.5rem] font-serif text-2xl leading-tight">
@@ -111,7 +124,8 @@ export default function DigitalnaIzdanjaPage() {
 
                 <div className="mt-5 flex items-center justify-between border-t border-[#e8e0d4] py-4 text-xs text-[#8b7960]">
                   <span>
-                    {izdanje.brojStrana} {isEnglish ? "pages" : "stranica"}
+                    {izdanje.brojStrana}{" "}
+                    {isEnglish ? "pages" : "stranica"}
                   </span>
                   <span>PDF</span>
                 </div>
@@ -123,7 +137,9 @@ export default function DigitalnaIzdanjaPage() {
                     rel="noopener noreferrer"
                     className="flex-1 rounded-lg bg-[#101e28] px-4 py-3 text-center text-xs font-semibold text-white transition hover:bg-[#263e4e]"
                   >
-                    {isEnglish ? "Open catalogue ↗" : "Otvori katalog ↗"}
+                    {isEnglish
+                      ? "Open catalogue ↗"
+                      : "Otvori katalog ↗"}
                   </a>
 
                   <a
@@ -146,6 +162,7 @@ export default function DigitalnaIzdanjaPage() {
               ? "Discover, explore and preserve our heritage."
               : "Otkrijte, istražujte i čuvajte naše nasleđe."}
           </p>
+
           <p className="mt-3 text-xs uppercase tracking-[0.2em] text-[#a18b6b]">
             MUSEION · Narodni muzej Zrenjanin
           </p>
