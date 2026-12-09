@@ -32,15 +32,23 @@ export default function Header() {
           <a href="/" className="transition hover:text-[#d5ad69]">
             {isEnglish ? "Home" : "Početna"}
           </a>
+
           <a href="/#izlozbe" className="transition hover:text-[#d5ad69]">
             {isEnglish ? "Exhibitions" : "Izložbe"}
           </a>
+
+          <a href="/DigitalnaIzdanja" className="transition hover:text-[#d5ad69]">
+            {isEnglish ? "Digital publications" : "Digitalna izdanja"}
+          </a>
+
           <a href="/Predmeti" className="transition hover:text-[#d5ad69]">
             {isEnglish ? "Museum objects" : "Predmeti iz depoa"}
           </a>
+
           <a href="/Onama" className="transition hover:text-[#d5ad69]">
             {isEnglish ? "About the museum" : "O muzeju"}
           </a>
+
           <a href="/#kontakt" className="transition hover:text-[#d5ad69]">
             {isEnglish ? "Contact" : "Kontakt"}
           </a>
