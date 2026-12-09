@@ -2,12 +2,13 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useLanguage } from "../../context/LanguageContext";
 
 export default function ExhibitionPage() {
   const { language } = useLanguage();
   const isEnglish = language === "en";
+  const galleryRef = useRef<HTMLDivElement>(null);
 
   const photos = [
     {
@@ -40,7 +41,7 @@ export default function ExhibitionPage() {
     },
     ...[1, 2, 3, 4, 5].map((number) => ({
       src: `/images/postanske-marke-malte/Marke%20${number}.webp`,
-      title: isEnglish ? `Stamps ${number}` : `Marke ${number}`,
+      title: "",
       description: isEnglish
         ? 'A photograph from the exhibition "Postage Stamps of Malta".'
         : 'Fotografija iz postavke izložbe „Poštanske marke Malte“.',
@@ -126,6 +127,15 @@ export default function ExhibitionPage() {
 
   const closePhoto = () => setSelectedPhoto(null);
 
+  const moveGallery = (direction: number) => {
+    if (galleryRef.current) {
+      galleryRef.current.scrollBy({
+        left: direction * galleryRef.current.clientWidth * 0.75,
+        behavior: "smooth",
+      });
+    }
+  };
+
   const showPrevious = () => {
     if (selectedPhoto !== null) {
       setSelectedPhoto((selectedPhoto - 1 + photos.length) % photos.length);
@@ -168,235 +178,179 @@ export default function ExhibitionPage() {
 
   return (
     <main className="min-h-screen bg-[#f5f2eb] text-[#172b38]">
-      <section className="relative isolate overflow-hidden border-b border-[#b99a68]/30 bg-[#f5f2eb]">
-        <div className="absolute inset-y-0 right-0 -z-10 hidden w-[52%] md:block">
-          <Image
-            src="/images/postanske-marke-malte/istorijska-zbirka.webp"
-            alt=""
-            fill
-            priority
-            sizes="52vw"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#f5f2eb] via-[#f5f2eb]/35 to-transparent" />
+      <section className="relative flex min-h-[580px] items-center justify-center overflow-hidden bg-[#101e28] px-6 py-24 text-center text-white md:min-h-[700px]">
+        <Image
+          src="/images/postanske-marke-malte/istorijska-zbirka.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-[#101e28]/75" />
+        <div className="relative mx-auto max-w-4xl">
+          <p className="text-xs uppercase tracking-[0.4em] text-[#d5ad69]">
+            MUSEION · Narodni muzej Zrenjanin
+          </p>
+          <p className="mt-10 text-xs uppercase tracking-[0.3em] text-white/70">
+            {isEnglish ? "Current exhibition · December 2026" : "Aktuelna izložba · decembar 2026."}
+          </p>
+          <h1 className="mt-6 font-serif text-5xl leading-tight md:text-7xl">
+            {isEnglish ? "Postage stamps of Malta" : "Poštanske marke Malte"}
+          </h1>
+          <p className="mx-auto mt-8 max-w-2xl text-base leading-8 text-white/80 md:text-lg">
+            {isEnglish ? "From the collection of Dušan Juvanin" : "Iz zbirke Dušana Juvanina"}
+          </p>
+          <div className="mx-auto mt-9 h-px w-20 bg-[#d5ad69]" />
+          <p className="mt-6 text-sm tracking-wide text-white/70">
+            {isEnglish ? "Small Salon · National Museum of Zrenjanin" : "Mali salon · Narodni muzej Zrenjanin"}
+          </p>
         </div>
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_15%_15%,rgba(185,154,104,0.13),transparent_45%)]" />
+      </section>
 
-        <div className="relative mx-auto max-w-7xl px-6 pb-20 pt-16 md:px-12 md:pb-28 md:pt-24">
-          <div className="max-w-2xl">
-            <p className="mb-7 text-xs font-medium uppercase tracking-[0.35em] text-[#9b7440]">
-              {isEnglish
-                ? "Current exhibition · National Museum of Zrenjanin"
-                : "Aktuelna izložba · Narodni muzej Zrenjanin"}
+      <section className="mx-auto max-w-6xl px-6 py-16 md:px-12">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_0.8fr]">
+          <div>
+            <p className="text-xs uppercase tracking-[0.3em] text-[#b18a4d]">
+              {isEnglish ? "About the exhibition" : "O izložbi"}
             </p>
-
-            <h1 className="max-w-4xl font-serif text-5xl leading-[1.08] tracking-tight md:text-7xl lg:text-8xl">
-              {isEnglish ? "Postage stamps" : "Poštanske marke"}
-              <br />
-              <span className="text-[#9b7440]">
-                {isEnglish ? "of Malta" : "Malte"}
-              </span>
-            </h1>
-
-            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-[#46545b] md:text-xl">
-              {isEnglish
-                ? "From the collection of Dušan Juvanin"
-                : "Iz zbirke Dušana Juvanina"}
-            </p>
-
-            <div className="mt-12 flex flex-wrap gap-x-12 gap-y-6 border-t border-[#b99a68]/25 pt-8 text-sm">
-              <div>
-                <p className="text-[#657078]">
-                  {isEnglish ? "Opening" : "Otvaranje izložbe"}
-                </p>
-                <p className="mt-2 text-base">
-                  {isEnglish
-                    ? "4 December 2026 at 7 PM"
-                    : "4. decembar 2026. u 19 časova"}
-                </p>
-              </div>
-
-              <div>
-                <p className="text-[#657078]">
-                  {isEnglish ? "Location" : "Mesto"}
-                </p>
-                <p className="mt-2 text-base">
-                  {isEnglish
-                    ? "Small Salon, National Museum of Zrenjanin"
-                    : "Mali salon, Narodni muzej Zrenjanin"}
-                </p>
-              </div>
-
-              <div>
-                <p className="text-[#657078]">
-                  {isEnglish ? "Duration" : "Trajanje"}
-                </p>
-                <p className="mt-2 text-base">
-                  {isEnglish
-                    ? "Until the second half of January 2027"
-                    : "Do druge polovine januara 2027."}
-                </p>
-              </div>
+            <h2 className="mt-4 font-serif text-3xl md:text-4xl">
+              {isEnglish ? "The history of Malta through postage stamps" : "Istorija Malte kroz poštanske marke"}
+            </h2>
+            <div className="mt-6 space-y-5 text-base leading-8 text-[#64717a]">
+              <p>
+                {isEnglish
+                  ? "Through a rich philatelic collection, visitors can discover the history of postal services in Malta, from the earliest periods of British colonial administration to contemporary issues, with special attention to stamps issued by the Sovereign Military Order of Malta."
+                  : "Kroz bogatu filatelističku kolekciju, publici će biti prikazana istorija poštanskog saobraćaja na Malti, prateći najranije periode britanske kolonijalne uprave, pa sve do savremenih izdanja, sa posebnim osvrtom na poštanske marke koje izdaje Suvereni malteški vojni red."}
+              </p>
+              <p>
+                {isEnglish
+                  ? "The exhibition is accompanied by a catalogue created through the collaboration of curator Biljana Dimkić Krčmar and collector Dušan Juvanin."
+                  : "Izložbu prati katalog na kom su zajedno radili kustoskinja Biljana Dimkić Krčmar i kolekcionar Dušan Juvanin."}
+              </p>
+              <p>
+                {isEnglish
+                  ? "The exhibition was created by Biljana Dimkić Krčmar, curator at the National Museum of Zrenjanin. It is organised by the National Museum of Zrenjanin and Lux Banatica."
+                  : "Autorka izložbe je kustoskinja zrenjaninskog muzeja Biljana Dimkić Krčmar, a organizatori su Narodni muzej Zrenjanin i Lux Banatica."}
+              </p>
             </div>
           </div>
+          <aside className="h-fit border border-[#d8cdbb] bg-white/70 p-7">
+            <p className="text-xs uppercase tracking-[0.25em] text-[#b18a4d]">
+              {isEnglish ? "Exhibition information" : "Informacije o izložbi"}
+            </p>
+            <div className="mt-6 space-y-5 text-sm">
+              <div>
+                <p className="text-[#9b896e]">{isEnglish ? "Opening" : "Otvaranje"}</p>
+                <p className="mt-1 font-medium">{isEnglish ? "4 December 2026 · 7 PM" : "4. decembar 2026. · 19.00"}</p>
+              </div>
+              <div>
+                <p className="text-[#9b896e]">{isEnglish ? "Venue" : "Mesto"}</p>
+                <p className="mt-1 font-medium">{isEnglish ? "Small Salon, National Museum of Zrenjanin" : "Mali salon Narodnog muzeja Zrenjanin"}</p>
+              </div>
+              <div>
+                <p className="text-[#9b896e]">{isEnglish ? "Duration" : "Trajanje"}</p>
+                <p className="mt-1 font-medium">{isEnglish ? "Until the second half of January 2027" : "Do druge polovine januara 2027."}</p>
+              </div>
+              <div>
+                <p className="text-[#9b896e]">{isEnglish ? "Author" : "Autorka"}</p>
+                <p className="mt-1 font-medium">Biljana Dimkić Krčmar</p>
+              </div>
+              <div>
+                <p className="text-[#9b896e]">{isEnglish ? "Collection" : "Kolekcija"}</p>
+                <p className="mt-1 font-medium">Dušan Juvanin</p>
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:grid-cols-[1fr_2fr] md:px-12 md:py-28">
-        <div>
-          <p className="text-xs uppercase tracking-[0.3em] text-[#9b7440]">
-            {isEnglish ? "About the exhibition" : "O izložbi"}
-          </p>
-
-          <h2 className="mt-5 font-serif text-3xl leading-tight md:text-4xl">
-            {isEnglish
-              ? "The history of Malta through postage stamps"
-              : "Istorija Malte kroz poštanske marke"}
-          </h2>
-        </div>
-
-        <div className="space-y-6 text-base leading-8 text-[#46545b] md:text-lg">
-          <p>
-            {isEnglish
-              ? "Through a rich philatelic collection, visitors can discover the history of postal services in Malta, from the earliest periods of British colonial administration to contemporary issues, with special attention to stamps issued by the Sovereign Military Order of Malta."
-              : "Kroz bogatu filatelističku kolekciju, publici će biti prikazana istorija poštanskog saobraćaja na Malti, prateći najranije periode britanske kolonijalne uprave, pa sve do savremenih izdanja, sa posebnim osvrtom na poštanske marke koje izdaje Suvereni malteški vojni red."}
-          </p>
-
-          <p>
-            {isEnglish
-              ? "The exhibition is accompanied by a catalogue created through the collaboration of curator Biljana Dimkić Krčmar and collector Dušan Juvanin."
-              : "Izložbu prati katalog na kom su zajedno radili kustoskinja Biljana Dimkić Krčmar i kolekcionar Dušan Juvanin."}
-          </p>
-
-          <p>
-            {isEnglish
-              ? "The exhibition was created by Biljana Dimkić Krčmar, curator at the National Museum of Zrenjanin. It is organised by the National Museum of Zrenjanin and Lux Banatica."
-              : "Autorka izložbe je kustoskinja zrenjaninskog muzeja Biljana Dimkić Krčmar, a organizatori su Narodni muzej Zrenjanin i Lux Banatica."}
-          </p>
-        </div>
-      </section>
-
-      <section className="border-y border-[#b99a68]/15 bg-[#e9e4d9]">
-        <div className="mx-auto max-w-7xl px-6 py-20 md:px-12 md:py-28">
-          <div className="mb-12 max-w-2xl">
-            <p className="text-xs uppercase tracking-[0.3em] text-[#9b7440]">
-              {isEnglish ? "Digital exhibition" : "Digitalna postavka"}
-            </p>
-
-            <h2 className="mt-5 font-serif text-4xl md:text-5xl">
-              {isEnglish ? "Stories in miniature" : "Priče u malom formatu"}
-            </h2>
-
-            <p className="mt-5 leading-7 text-[#59666b]">
-              {isEnglish
-                ? "Each stamp represents a part of a rich philatelic collection illustrating the history of postal services in Malta."
-                : "Svaka marka predstavlja deo bogate filatelističke kolekcije koja prikazuje istoriju poštanskog saobraćaja na Malti."}
-            </p>
+      <section className="bg-[#101e28] py-20 text-white">
+        <div className="mx-auto max-w-7xl px-6 md:px-12">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p className="text-xs uppercase tracking-[0.3em] text-[#d5ad69]">
+                {isEnglish ? "Exhibition photographs" : "Fotografije izložbe"}
+              </p>
+              <h2 className="mt-4 font-serif text-3xl md:text-5xl">
+                {isEnglish ? "Stories in miniature" : "Priče u malom formatu"}
+              </h2>
+              <p className="mt-4 max-w-2xl leading-7 text-white/65">
+                {isEnglish
+                  ? "Each stamp represents a part of a rich philatelic collection illustrating the history of postal services in Malta."
+                  : "Svaka marka predstavlja deo bogate filatelističke kolekcije koja prikazuje istoriju poštanskog saobraćaja na Malti."}
+              </p>
+            </div>
+            <div className="flex gap-3">
+              <button type="button" onClick={() => moveGallery(-1)} aria-label={isEnglish ? "Previous photographs" : "Prethodne fotografije"} className="flex h-12 w-12 items-center justify-center rounded-full border border-[#d5ad69]/60 text-xl transition hover:bg-[#d5ad69] hover:text-[#101e28]">←</button>
+              <button type="button" onClick={() => moveGallery(1)} aria-label={isEnglish ? "Next photographs" : "Sledeće fotografije"} className="flex h-12 w-12 items-center justify-center rounded-full border border-[#d5ad69]/60 text-xl transition hover:bg-[#d5ad69] hover:text-[#101e28]">→</button>
+            </div>
           </div>
-
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div ref={galleryRef} className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-5" style={{ scrollbarWidth: "none" }}>
             {photos.map((photo, index) => (
-              <article
-                key={photo.src}
-                className={`group overflow-hidden border border-[#b99a68]/15 bg-[#f5f2eb] ${
-                  index === 0 || index === 3 ? "md:col-span-2" : ""
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => setSelectedPhoto(index)}
-                  className="relative block aspect-[16/10] w-full cursor-zoom-in overflow-hidden text-left"
-                  aria-label={
-                    isEnglish
-                      ? `Enlarge photograph: ${photo.title}`
-                      : `Uvećaj fotografiju: ${photo.title}`
-                  }
-                >
-                  <Image
-                    src={photo.src}
-                    alt={photo.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 100vw"
-                    className="object-cover transition duration-700 group-hover:scale-105"
-                  />
-
-                  <span className="absolute bottom-4 right-4 bg-[#f5f2eb]/80 px-4 py-2 text-xs uppercase tracking-widest text-[#9b7440] opacity-0 transition group-hover:opacity-100">
-                    {isEnglish ? "Enlarge photograph +" : "Uvećaj fotografiju +"}
-                  </span>
+              <article key={photo.src} className="w-[85%] flex-none snap-center overflow-hidden bg-[#263e4e] sm:w-[65%] md:w-[48%] lg:w-[40%]">
+                <button type="button" onClick={() => setSelectedPhoto(index)} className="block w-full text-left" aria-label={isEnglish ? `View photograph ${index + 1}` : `Uvećaj fotografiju ${index + 1}`}>
+                  <Image src={photo.src} alt={photo.title} width={1200} height={800} sizes="(max-width: 768px) 85vw, 40vw" className="aspect-[4/3] w-full object-cover transition duration-500 hover:scale-105" />
                 </button>
-
-                <div className="p-6 md:p-8">
-                  <h3 className="font-serif text-2xl">{photo.title}</h3>
-
-                  <p className="mt-3 max-w-xl text-sm leading-7 text-[#59666b]">
-                    {photo.description}
-                  </p>
+                <div className="p-5">
+                  <p className="text-sm leading-7 text-white/65">{photo.description}</p>
                 </div>
               </article>
             ))}
           </div>
+          <p className="mt-4 text-center text-xs tracking-widest text-white/40">
+            {isEnglish ? "SWIPE TO EXPLORE" : "PREVUCITE ZA PREGLED FOTOGRAFIJA"}
+          </p>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:grid-cols-[1fr_2fr] md:px-12 md:py-28">
-        <div>
-          <p className="text-xs uppercase tracking-[0.3em] text-[#9b7440]">
+      <section className="bg-[#eae3d7] px-6 py-20">
+        <div className="mx-auto max-w-5xl">
+          <p className="text-xs uppercase tracking-[0.3em] text-[#b18a4d]">
             {isEnglish ? "Dedicated to Peđa Miletić" : "Posvećeno Peđi Miletiću"}
           </p>
-
-          <h2 className="mt-5 font-serif text-3xl leading-tight md:text-4xl">
-            {isEnglish
-              ? "In memory of Peđa Miletić"
-              : "U znak sećanja na Peđu Miletića"}
+          <h2 className="mt-4 font-serif text-3xl md:text-5xl">
+            {isEnglish ? "In memory of Peđa Miletić" : "U znak sećanja na Peđu Miletića"}
           </h2>
-        </div>
-
-        <div className="space-y-6 text-base leading-8 text-[#46545b] md:text-lg">
-          <p>
-            {isEnglish
-              ? 'The exhibition "Postage Stamps of Malta – From the Collection of Dušan Juvanin" is dedicated to producer and cameraman Peđa Miletić, a Zrenjanin native who lived and worked in Malta.'
-              : "Izložba „Poštanske marke Malte – iz zbirke Dušana Juvanina“ posvećena je producentu i snimatelju Peđi Miletiću, prerano preminulom Zrenjanincu koji je živeo i radio na Malti."}
-          </p>
-
-          <p>
-            {isEnglish
-              ? "Peđa Miletić (1977–2025) was a producer, cameraman and owner of the Monolith production company in Malta. His film and television credits include Rose Island (2020), Cagefighter (2021), Starfish (2023) and Blood on the Crown (2021), a historical film about the Sette Giugno events, recognised at the Malta Film Awards."
-              : "Peđa Miletić (1977–2025) bio je producent, snimatelj i vlasnik produkcijske kuće Monolith na Malti. Među filmskim i televizijskim naslovima na kojima je radio nalaze se Rose Island (2020), Cagefighter (2021), Starfish (2023) i Blood on the Crown (2021), istorijski film o događajima Sette Giugno, nagrađen na Malta Film Awards."}
-          </p>
-
-          <p>
-            {isEnglish
-              ? "He also worked on underwater filming and documentary films, including projects with Alan Deidun and MIA Fondation. It was his underwater film whose frames were used for the postage stamps."
-              : "Takođe je radio podvodna snimanja i dokumentarne filmove, uključujući projekte sa Alanom Deidunom i MIA Fondation. Upravo je podvodni film čiji su frejmovi iskorišćeni za poštanske marke."}
-          </p>
-
-          <p>
-            {isEnglish
-              ? "The two stamps were first issued on 9 May 2024."
-              : "Dve marke prvi put su objavljene 9. maja 2024. godine."}
-          </p>
+          <div className="mt-8 max-w-3xl space-y-5 text-base leading-8 text-[#64717a]">
+            <p>
+              {isEnglish
+                ? 'The exhibition "Postage Stamps of Malta – From the Collection of Dušan Juvanin" is dedicated to producer and cameraman Peđa Miletić, a Zrenjanin native who lived and worked in Malta.'
+                : "Izložba „Poštanske marke Malte – iz zbirke Dušana Juvanina“ posvećena je producentu i snimatelju Peđi Miletiću, prerano preminulom Zrenjanincu koji je živeo i radio na Malti."}
+            </p>
+            <p>
+              {isEnglish
+                ? "Peđa Miletić (1977–2025) was a producer, cameraman and owner of the Monolith production company in Malta. His film and television credits include Rose Island (2020), Cagefighter (2021), Starfish (2023) and Blood on the Crown (2021), a historical film about the Sette Giugno events, recognised at the Malta Film Awards."
+                : "Peđa Miletić (1977–2025) bio je producent, snimatelj i vlasnik produkcijske kuće Monolith na Malti. Među filmskim i televizijskim naslovima na kojima je radio nalaze se Rose Island (2020), Cagefighter (2021), Starfish (2023) i Blood on the Crown (2021), istorijski film o događajima Sette Giugno, nagrađen na Malta Film Awards."}
+            </p>
+            <p>
+              {isEnglish
+                ? "He also worked on underwater filming and documentary films, including projects with Alan Deidun and MIA Fondation. It was his underwater film whose frames were used for the postage stamps."
+                : "Takođe je radio podvodna snimanja i dokumentarne filmove, uključujući projekte sa Alanom Deidunom i MIA Fondation. Upravo je podvodni film čiji su frejmovi iskorišćeni za poštanske marke."}
+            </p>
+            <p>
+              {isEnglish
+                ? "The two stamps were first issued on 9 May 2024."
+                : "Dve marke prvi put su objavljene 9. maja 2024. godine."}
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="border-t border-[#b99a68]/15 bg-[#e9e4d9]">
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:grid-cols-[1fr_2fr] md:px-12 md:py-28">
-          <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-[#9b7440]">
-              {isEnglish ? "About the collector" : "O kolekcionaru"}
-            </p>
-
-            <h2 className="mt-5 font-serif text-3xl leading-tight md:text-4xl">
-              Dušan Juvanin
-            </h2>
-          </div>
-
-          <div className="space-y-6 text-base leading-8 text-[#46545b] md:text-lg">
+      <section className="bg-[#f5f1e9] px-6 py-20">
+        <div className="mx-auto max-w-5xl">
+          <p className="text-xs uppercase tracking-[0.3em] text-[#b18a4d]">
+            {isEnglish ? "About the collector" : "O kolekcionaru"}
+          </p>
+          <h2 className="mt-4 font-serif text-3xl md:text-5xl">
+            Dušan Juvanin
+          </h2>
+          <div className="mt-8 max-w-3xl space-y-5 text-base leading-8 text-[#64717a]">
             <p>
               {isEnglish
                 ? "Collector Dušan Juvanin is a native of Zrenjanin who has been collecting postcards of Zrenjanin from different periods since childhood, as well as badges connected with the city's history and its important industrial companies."
                 : "Kolekcionar Dušan Juvanin je Zrenjaninac koji od detinjstva sakuplja razglednice Zrenjanina iz različitih perioda, zatim značke vezane kako za istoriju grada, tako i za značajna privredna preduzeća u istom."}
             </p>
-
             <p>
               {isEnglish
                 ? "He also collects local periodicals and is engaged in philately."
@@ -407,10 +361,10 @@ export default function ExhibitionPage() {
       </section>
 
       {/* QUIZ */}
-      <section className="relative overflow-hidden border-y border-[#b99a68]/30 bg-[#e9e4d9]">
+      <section className="bg-[#f5f1e9] px-6 py-20">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(184,145,85,0.12),transparent_65%)]" />
 
-        <div className="relative mx-auto max-w-4xl px-6 py-20 md:px-12 md:py-28">
+        <div className="mx-auto max-w-4xl">
           <div className="mb-12 text-center">
             <p className="text-xs uppercase tracking-[0.35em] text-[#9b7440]">
               {isEnglish ? "Test your knowledge" : "Testirajte svoje znanje"}
@@ -427,7 +381,7 @@ export default function ExhibitionPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#b99a68]/35 bg-white p-6 shadow-[0_18px_50px_rgba(23,43,56,0.08)] md:p-10">
+          <div className="border border-[#d8cdbb] bg-white/80 p-6 shadow-sm md:p-10">
             {!quizFinished ? (
               <>
                 <div className="mb-8 flex items-center justify-between gap-4">
@@ -603,8 +557,8 @@ export default function ExhibitionPage() {
       </section>
 
       <footer className="border-t border-[#b99a68]/20 px-6 py-10 text-center">
-        <p className="font-serif text-2xl tracking-[0.2em] text-[#9b7440]">
-          MUSEION
+        <p className="font-serif text-2xl tracking-[0.08em] text-[#9b7440]">
+          {isEnglish ? "Postage Stamps of Malta" : "Poštanske marke Malte"}
         </p>
 
         <p className="mt-3 text-xs uppercase tracking-[0.2em] text-[#718087]">
@@ -659,10 +613,11 @@ export default function ExhibitionPage() {
             </div>
 
             <div className="mt-5 text-center">
-              <h3 className="font-serif text-xl text-white md:text-2xl">
-                {photos[selectedPhoto].title}
-              </h3>
-
+              {photos[selectedPhoto].title && (
+                <h3 className="font-serif text-xl text-white md:text-2xl">
+                  {photos[selectedPhoto].title}
+                </h3>
+              )}
               <p className="mt-2 text-sm text-[#9b7440]">
                 {selectedPhoto + 1} / {photos.length}
               </p>
