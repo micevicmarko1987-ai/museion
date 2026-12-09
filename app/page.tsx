@@ -266,19 +266,140 @@ export default function Home() {
 
       </section>
 
-      <footer id="kontakt" className="bg-[#101e28] px-6 py-10 text-center text-white">
+      {/* KONTAKT I FOOTER */}
+      <footer id="kontakt" className="bg-[#101e28] px-6 py-14 text-white">
 
-        <h2 className="font-serif text-2xl tracking-[0.2em]">
-          MUSEION
-        </h2>
+        <div className="mx-auto max-w-[1250px]">
 
-        <p className="mt-3 text-xs tracking-widest text-[#c5a36b]">
-          NARODNI MUZEJ ZRENJANIN
-        </p>
+          <div className="grid gap-12 border-b border-white/10 pb-12 md:grid-cols-2 lg:grid-cols-3">
 
-        <p className="mt-6 text-xs text-gray-500">
-          Digitalne izložbe · Sva prava zadržana
-        </p>
+            {/* MUSEION */}
+            <div>
+              <h2 className="font-serif text-3xl tracking-[0.2em] text-white">
+                MUSEION
+              </h2>
+
+              <p className="mt-3 text-xs tracking-widest text-[#c5a36b]">
+                NARODNI MUZEJ ZRENJANIN
+              </p>
+
+              <p className="mt-6 max-w-sm text-sm leading-7 text-gray-400">
+                Digitalne izložbe, muzejske zbirke i kulturno nasleđe
+                predstavljeni na jednom mestu.
+              </p>
+            </div>
+
+            {/* KONTAKT */}
+            <div>
+              <h3 className="mb-6 font-serif text-2xl text-[#d5ad69]">
+                Kontakt
+              </h3>
+
+              <div className="space-y-5 text-sm text-gray-300">
+
+                <a
+                  href="https://maps.app.goo.gl/X8ERwccfBjHC5QqM6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-4 transition hover:text-[#d5ad69]"
+                >
+                  <span className="text-lg text-[#d5ad69]">⌖</span>
+                  <span>
+                    Subotićeva 1,
+                    <br />
+                    23000 Zrenjanin, Srbija
+                    <span className="mt-1 block text-xs text-[#c5a36b]">
+                      Prikaži lokaciju na mapi →
+                    </span>
+                  </span>
+                </a>
+
+                <a
+                  href="tel:+38123561841"
+                  className="flex items-center gap-4 transition hover:text-[#d5ad69]"
+                >
+                  <span className="text-lg text-[#d5ad69]">☎</span>
+                  023 / 561-841
+                </a>
+
+                <a
+                  href="mailto:kontakt@muzejzrenjanin.org.rs"
+                  className="flex items-center gap-4 transition hover:text-[#d5ad69]"
+                >
+                  <span className="text-lg text-[#d5ad69]">✉</span>
+                  kontakt@muzejzrenjanin.org.rs
+                </a>
+
+              </div>
+            </div>
+
+            {/* DRUŠTVENE MREŽE */}
+            <div>
+              <h3 className="mb-6 font-serif text-2xl text-[#d5ad69]">
+                Pratite nas
+              </h3>
+
+              <p className="mb-5 text-sm leading-7 text-gray-400">
+                Budite u toku sa izložbama, događajima i aktivnostima muzeja.
+              </p>
+
+              <div className="flex flex-wrap gap-3">
+
+                <a
+                  href="https://www.facebook.com/muzej.zrenjanin/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-md border border-white/20 px-4 py-3 text-sm transition hover:border-[#d5ad69] hover:bg-[#d5ad69] hover:text-[#172b38]"
+                >
+                  Facebook
+                </a>
+
+                <a
+                  href="https://twitter.com/muzej_zrenjanin"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-md border border-white/20 px-4 py-3 text-sm transition hover:border-[#d5ad69] hover:bg-[#d5ad69] hover:text-[#172b38]"
+                >
+                  X / Twitter
+                </a>
+
+                <a
+                  href="https://www.youtube.com/channel/UC9IgXL_RjmKPW0RbP1d4OWg/videos"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-md border border-white/20 px-4 py-3 text-sm transition hover:border-[#d5ad69] hover:bg-[#d5ad69] hover:text-[#172b38]"
+                >
+                  YouTube
+                </a>
+
+                <a
+                  href="https://www.instagram.com/narodni.muzej.zrenjanin/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-md border border-white/20 px-4 py-3 text-sm transition hover:border-[#d5ad69] hover:bg-[#d5ad69] hover:text-[#172b38]"
+                >
+                  Instagram
+                </a>
+
+              </div>
+            </div>
+
+          </div>
+
+          {/* DONJA TRAKA */}
+          <div className="flex flex-col items-center justify-between gap-4 pt-8 text-center md:flex-row md:text-left">
+
+            <p className="text-xs text-gray-500">
+              © {new Date().getFullYear()} MUSEION · Sva prava zadržana
+            </p>
+
+            <p className="text-xs tracking-widest text-[#c5a36b]">
+              DIGITALNE IZLOŽBE · NARODNI MUZEJ ZRENJANIN
+            </p>
+
+          </div>
+
+        </div>
 
       </footer>
 

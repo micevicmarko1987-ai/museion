@@ -56,7 +56,72 @@ const photos = [
   },
 ];
 
+const quizQuestions = [
+  {
+    question: "Koja je osnovna tema izložbe?",
+    options: [
+      "Poštanske marke Malte",
+      "Istorija pomorstva Malte",
+      "Arhitektura Malte",
+    ],
+    correct: 0,
+    explanation:
+      "Izložba predstavlja filatelističku kolekciju Dušana Juvanina posvećenu Malti.",
+  },
+  {
+    question: "Ko je autorka izložbe?",
+    options: [
+      "Dušan Juvanin",
+      "Biljana Dimkić Krčmar",
+      "Peđa Miletić",
+    ],
+    correct: 1,
+    explanation:
+      "Autorka izložbe je kustoskinja Narodnog muzeja Zrenjanin Biljana Dimkić Krčmar.",
+  },
+  {
+    question:
+      "Koji period obuhvata predstavljena istorija poštanskog saobraćaja na Malti?",
+    options: [
+      "Od antičkog perioda do srednjeg veka",
+      "Od britanske kolonijalne uprave do savremenih izdanja",
+      "Samo period nakon Drugog svetskog rata",
+    ],
+    correct: 1,
+    explanation:
+      "Kolekcija prati istoriju od najranijih perioda britanske kolonijalne uprave do savremenih izdanja.",
+  },
+  {
+    question:
+      "Čiji podvodni film je poslužio za nastanak originalnih poštanskih maraka?",
+    options: [
+      "Dušana Juvanina",
+      "Biljane Dimkić Krčmar",
+      "Peđe Miletića",
+    ],
+    correct: 2,
+    explanation:
+      "Frejmovi podvodnog filma producenta i snimatelja Peđe Miletića iskorišćeni su za nastanak originalnih maraka.",
+  },
+  {
+    question:
+      "Kada su prvi put objavljene dve marke nastale od frejmova podvodnog filma?",
+    options: [
+      "9. maja 2024. godine",
+      "4. decembra 2026. godine",
+      "15. januara 2025. godine",
+    ],
+    correct: 0,
+    explanation:
+      "Dve marke prvi put su objavljene 9. maja 2024. godine.",
+  },
+];
+
 export default function ExhibitionPage() {
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
+  const [score, setScore] = useState(0);
+  const [quizFinished, setQuizFinished] = useState(false);
   const [selectedPhoto, setSelectedPhoto] = useState<number | null>(null);
 
   const closePhoto = () => setSelectedPhoto(null);
@@ -74,6 +139,34 @@ export default function ExhibitionPage() {
       setSelectedPhoto((selectedPhoto + 1) % photos.length);
     }
   };
+
+  const handleAnswer = (index: number) => {
+    if (selectedAnswer !== null) return;
+
+    setSelectedAnswer(index);
+
+    if (index === quizQuestions[currentQuestion].correct) {
+      setScore((previousScore) => previousScore + 1);
+    }
+  };
+
+  const nextQuestion = () => {
+    if (currentQuestion < quizQuestions.length - 1) {
+      setCurrentQuestion((previous) => previous + 1);
+      setSelectedAnswer(null);
+    } else {
+      setQuizFinished(true);
+    }
+  };
+
+  const restartQuiz = () => {
+    setCurrentQuestion(0);
+    setSelectedAnswer(null);
+    setScore(0);
+    setQuizFinished(false);
+  };
+
+  const currentQuizQuestion = quizQuestions[currentQuestion];
 
   return (
     <main className="min-h-screen bg-[#0b1420] text-[#f4f0e8]">
@@ -285,6 +378,179 @@ export default function ExhibitionPage() {
               Uporedo sakuplja i lokalnu periodiku i bavi se filatelijom.
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* KVIZ */}
+      <section className="relative overflow-hidden border-y border-[#c5a46d]/20 bg-[#0b1420]">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(184,145,85,0.12),transparent_65%)]" />
+
+        <div className="relative mx-auto max-w-4xl px-6 py-20 md:px-12 md:py-28">
+          <div className="mb-12 text-center">
+            <p className="text-xs uppercase tracking-[0.35em] text-[#c5a46d]">
+              Testirajte svoje znanje
+            </p>
+
+            <h2 className="mt-5 font-serif text-4xl md:text-5xl">
+              Koliko poznajete Maltu?
+            </h2>
+
+            <p className="mx-auto mt-5 max-w-2xl leading-7 text-[#b8b9b8]">
+              Odgovorite na pet pitanja i proverite koliko ste zapamtili
+              o izložbi „Poštanske marke Malte“.
+            </p>
+          </div>
+
+          <div className="border border-[#c5a46d]/25 bg-[#101d2b] p-6 md:p-10">
+            {!quizFinished ? (
+              <>
+                <div className="mb-8 flex items-center justify-between gap-4">
+                  <p className="text-xs uppercase tracking-[0.2em] text-[#c5a46d]">
+                    Pitanje {currentQuestion + 1} od {quizQuestions.length}
+                  </p>
+
+                  <p className="text-sm text-[#aeb0b0]">
+                    Rezultat: {score}/{quizQuestions.length}
+                  </p>
+                </div>
+
+                <div className="mb-8 h-1 w-full bg-[#263442]">
+                  <div
+                    className="h-1 bg-[#c5a46d] transition-all duration-500"
+                    style={{
+                      width: `${((currentQuestion + 1) / quizQuestions.length) * 100}%`,
+                    }}
+                  />
+                </div>
+
+                <h3 className="mb-8 font-serif text-2xl leading-snug md:text-3xl">
+                  {currentQuizQuestion.question}
+                </h3>
+
+                <div className="space-y-3">
+                  {currentQuizQuestion.options.map((option, index) => {
+                    const isCorrect =
+                      index === currentQuizQuestion.correct;
+                    const isSelected = selectedAnswer === index;
+
+                    let answerStyle =
+                      "border-[#c5a46d]/20 bg-[#0b1420] hover:border-[#c5a46d] hover:bg-[#172638]";
+
+                    if (selectedAnswer !== null && isCorrect) {
+                      answerStyle =
+                        "border-emerald-500 bg-emerald-500/10 text-emerald-300";
+                    } else if (isSelected && !isCorrect) {
+                      answerStyle =
+                        "border-red-500 bg-red-500/10 text-red-300";
+                    } else if (selectedAnswer !== null) {
+                      answerStyle =
+                        "border-[#c5a46d]/10 bg-[#0b1420] opacity-50";
+                    }
+
+                    return (
+                      <button
+                        key={index}
+                        type="button"
+                        onClick={() => handleAnswer(index)}
+                        disabled={selectedAnswer !== null}
+                        className={`flex w-full items-center gap-4 border p-5 text-left text-sm transition duration-300 md:text-base ${answerStyle}`}
+                      >
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-current text-xs">
+                          {String.fromCharCode(65 + index)}
+                        </span>
+
+                        <span>{option}</span>
+
+                        {selectedAnswer !== null && isCorrect && (
+                          <span className="ml-auto text-lg">✓</span>
+                        )}
+
+                        {isSelected && !isCorrect && (
+                          <span className="ml-auto text-lg">×</span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {selectedAnswer !== null && (
+                  <div
+                    className={`mt-6 border p-5 ${
+                      selectedAnswer === currentQuizQuestion.correct
+                        ? "border-emerald-500/40 bg-emerald-500/5"
+                        : "border-red-500/40 bg-red-500/5"
+                    }`}
+                  >
+                    <p
+                      className={`font-medium ${
+                        selectedAnswer === currentQuizQuestion.correct
+                          ? "text-emerald-300"
+                          : "text-red-300"
+                      }`}
+                    >
+                      {selectedAnswer === currentQuizQuestion.correct
+                        ? "Tačan odgovor!"
+                        : "Nije tačno. Pokušajte sledeći put!"}
+                    </p>
+
+                    <p className="mt-2 text-sm leading-7 text-[#c5c4c0]">
+                      {currentQuizQuestion.explanation}
+                    </p>
+                  </div>
+                )}
+
+                {selectedAnswer !== null && (
+                  <button
+                    type="button"
+                    onClick={nextQuestion}
+                    className="mt-8 w-full bg-[#c5a46d] px-6 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#0b1420] transition hover:bg-[#e0c18b]"
+                  >
+                    {currentQuestion === quizQuestions.length - 1
+                      ? "Prikaži rezultat"
+                      : "Sledeće pitanje →"}
+                  </button>
+                )}
+              </>
+            ) : (
+              <div className="py-8 text-center">
+                <p className="text-xs uppercase tracking-[0.3em] text-[#c5a46d]">
+                  Kraj kviza
+                </p>
+
+                <h3 className="mt-6 font-serif text-5xl text-[#c5a46d] md:text-7xl">
+                  {score} / {quizQuestions.length}
+                </h3>
+
+                <p className="mt-5 font-serif text-2xl">
+                  {score === 5
+                    ? "Savršeno!"
+                    : score >= 3
+                      ? "Odličan rezultat!"
+                      : score >= 1
+                        ? "Dobar početak!"
+                        : "Vreme je za novo upoznavanje izložbe!"}
+                </p>
+
+                <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-[#b8b9b8]">
+                  {score === 5
+                    ? "Pokazali ste odlično poznavanje izložbe i priče o poštanskim markama Malte."
+                    : "Hvala što ste učestvovali! Možete ponovo pokušati i proveriti koliko ste naučili o izložbi."}
+                </p>
+
+                <button
+                  type="button"
+                  onClick={restartQuiz}
+                  className="mt-10 border border-[#c5a46d] px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#c5a46d] transition hover:bg-[#c5a46d] hover:text-[#0b1420]"
+                >
+                  Pokušaj ponovo ↻
+                </button>
+              </div>
+            )}
+          </div>
+
+          <p className="mt-6 text-center text-xs tracking-wide text-[#858b91]">
+            Kviz možete rešavati neograničen broj puta.
+          </p>
         </div>
       </section>
 
