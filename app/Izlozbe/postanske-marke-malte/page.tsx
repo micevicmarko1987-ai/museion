@@ -29,6 +29,31 @@ const photos = [
     description:
       "Originalne poštanske marke nastale frejmovima podvodnog filma Peđe Miletića. Dve marke prvi put su objavljene 9. maja 2024. godine.",
   },
+  {
+    src: "/images/postanske-marke-malte/Marke%201.webp",
+    title: "Marke 1",
+    description: "Fotografija iz postavke izložbe „Poštanske marke Malte“.",
+  },
+  {
+    src: "/images/postanske-marke-malte/Marke%202.webp",
+    title: "Marke 2",
+    description: "Fotografija iz postavke izložbe „Poštanske marke Malte“.",
+  },
+  {
+    src: "/images/postanske-marke-malte/Marke%203.webp",
+    title: "Marke 3",
+    description: "Fotografija iz postavke izložbe „Poštanske marke Malte“.",
+  },
+  {
+    src: "/images/postanske-marke-malte/Marke%204.webp",
+    title: "Marke 4",
+    description: "Fotografija iz postavke izložbe „Poštanske marke Malte“.",
+  },
+  {
+    src: "/images/postanske-marke-malte/Marke%205.webp",
+    title: "Marke 5",
+    description: "Fotografija iz postavke izložbe „Poštanske marke Malte“.",
+  },
 ];
 
 export default function ExhibitionPage() {
