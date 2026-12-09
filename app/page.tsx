@@ -1,4 +1,6 @@
 
+import Search from "./components/Search";
+
 const exhibitions = [
   {
     title: "Poštanske marke Malte",
@@ -68,9 +70,12 @@ export default function Home() {
             </a>
           </nav>
 
-          <button className="rounded-lg border border-[#b99356] px-5 py-3 text-sm text-white">
-            🇷🇸 SRP⌄
-          </button>
+          <div className="flex items-center gap-3">
+            <Search />
+            <button className="rounded-lg border border-[#b99356] px-5 py-3 text-sm text-white">
+              🇷🇸 SRP⌄
+            </button>
+          </div>
 
         </div>
       </header>
