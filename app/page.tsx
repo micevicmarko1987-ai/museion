@@ -35,7 +35,7 @@ export default function Home() {
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#101e28] text-white">
         <div className="mx-auto flex max-w-[1450px] items-center justify-between gap-6 px-6 py-5">
 
-          <a href="#" className="flex items-center gap-4">
+          <a href="/" className="flex items-center gap-4">
             <div className="text-4xl text-[#d5ad69]">♜</div>
             <div>
               <h1 className="font-serif text-3xl tracking-[0.16em]">
@@ -51,16 +51,16 @@ export default function Home() {
           </a>
 
           <nav className="hidden items-center gap-9 text-sm lg:flex">
-            <a href="#" className="border-b border-[#d5ad69] pb-2">
+            <a href="/" className="border-b border-[#d5ad69] pb-2">
               Početna
             </a>
             <a href="#izlozbe" className="text-gray-300 hover:text-white">
               Izložbe
             </a>
-            <a href="#arhiva" className="text-gray-300 hover:text-white">
-              Arhiva
+            <a href="/Predmeti" className="text-gray-300 hover:text-white">
+              Predmeti iz depoa
             </a>
-            <a href="#onama" className="text-gray-300 hover:text-white">
+            <a href="/Onama" className="text-gray-300 hover:text-white">
               O muzeju
             </a>
             <a href="#kontakt" className="text-gray-300 hover:text-white">
@@ -124,18 +124,20 @@ export default function Home() {
       {/* KATEGORIJE */}
       <section id="izlozbe" className="mx-auto max-w-[1350px] px-6 pt-10">
 
-        <div className="grid grid-cols-1 border-b border-[#ded5c7] md:grid-cols-3">
+        <div className="grid grid-cols-1 border-b border-[#ded5c7] md:grid-cols-2">
 
-          <a href="#aktuelne" className="border-b-2 border-[#b58b4d] py-6 text-center font-serif text-2xl">
-            ▣ &nbsp; Aktuelne izložbe
+          <a
+            href="#aktuelne"
+            className="border-b-2 border-[#b58b4d] py-6 text-center font-serif text-2xl"
+          >
+            ▣ &nbsp; Digitalne izložbe
           </a>
 
-          <a href="#nadolazece" className="py-6 text-center font-serif text-2xl text-gray-500">
-            ▦ &nbsp; Nadolazeće izložbe
-          </a>
-
-          <a href="#arhiva" className="py-6 text-center font-serif text-2xl text-gray-500">
-            ▤ &nbsp; Arhiva izložbi
+          <a
+            href="/Predmeti"
+            className="py-6 text-center font-serif text-2xl text-gray-500 hover:text-[#947344]"
+          >
+            ▦ &nbsp; Predmeti iz depoa
           </a>
 
         </div>
