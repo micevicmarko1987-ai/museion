@@ -39,13 +39,17 @@ export default function ExhibitionPage() {
         ? "Original postage stamps created from frames of Peđa Miletić's underwater film. Two stamps were first issued on 9 May 2024."
         : "Originalne poštanske marke nastale frejmovima podvodnog filma Peđe Miletića. Dve marke prvi put su objavljene 9. maja 2024. godine.",
     },
-    ...[1, 2, 3, 4, 5].map((number) => ({
-      src: `/images/postanske-marke-malte/Marke%20${number}.webp`,
-      title: "",
-      description: isEnglish
-        ? 'A photograph from the exhibition "Postage Stamps of Malta".'
-        : 'Fotografija iz postavke izložbe „Poštanske marke Malte“.',
-    })),
+    ...Array.from({ length: 17 }, (_, index) => {
+      const number = index + 1;
+
+      return {
+        src: `/images/postanske-marke-malte/Marke%20%28${number}%29.webp`,
+        title: "",
+        description: isEnglish
+          ? 'A photograph from the exhibition "Postage Stamps of Malta".'
+          : 'Fotografija iz postavke izložbe „Poštanske marke Malte“.',
+      };
+    }),
   ];
 
   const quizQuestions = [
