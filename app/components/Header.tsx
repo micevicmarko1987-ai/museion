@@ -45,6 +45,13 @@ export default function Header() {
             {isEnglish ? "Museum objects" : "Predmeti iz depoa"}
           </a>
 
+          <a
+            href="/edukativni-kutak"
+            className="transition hover:text-[#d5ad69]"
+          >
+            {isEnglish ? "Educational Corner" : "Edukativni kutak"}
+          </a>
+
           <a href="/Onama" className="transition hover:text-[#d5ad69]">
             {isEnglish ? "About the museum" : "O muzeju"}
           </a>
