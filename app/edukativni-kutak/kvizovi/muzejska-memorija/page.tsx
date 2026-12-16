@@ -9,7 +9,13 @@ const images = Array.from({ length: 10 }, (_, index) => ({
   src: `/memorija/predmet-${String(index + 1).padStart(2, "0")}.webp`,
 }));
 
-function shuffleCards() {
+type MemoryCard = {
+  id: number;
+  src: string;
+  cardId: number;
+};
+
+function shuffleCards(): MemoryCard[] {
   const cards = [...images, ...images].map((image, index) => ({
     ...image,
     cardId: index,
@@ -23,11 +29,18 @@ function shuffleCards() {
   return cards;
 }
 
+function createInitialCards(): MemoryCard[] {
+  return [...images, ...images].map((image, index) => ({
+    ...image,
+    cardId: index,
+  }));
+}
+
 export default function MuseumMemoryPage() {
   const { language } = useLanguage();
   const isEnglish = language === "en";
 
-  const [cards, setCards] = useState(shuffleCards);
+  const [cards, setCards] = useState<MemoryCard[]>(createInitialCards);
   const [flipped, setFlipped] = useState<number[]>([]);
   const [matched, setMatched] = useState<number[]>([]);
   const [moves, setMoves] = useState(0);
@@ -36,6 +49,10 @@ export default function MuseumMemoryPage() {
   const [locked, setLocked] = useState(false);
 
   const completed = matched.length === 10;
+
+  useEffect(() => {
+    setCards(shuffleCards());
+  }, []);
 
   useEffect(() => {
     if (!started || completed) return;
