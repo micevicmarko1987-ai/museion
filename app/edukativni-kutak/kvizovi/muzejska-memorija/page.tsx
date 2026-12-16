@@ -192,7 +192,7 @@ export default function MuseumMemoryPage() {
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5 md:gap-4">
+            <div className="grid grid-cols-4 gap-2 sm:grid-cols-4 md:grid-cols-5 md:gap-4">
               {cards.map((card) => {
                 const isFlipped = flipped.includes(card.cardId);
                 const isMatched = matched.includes(card.id);
